@@ -6,21 +6,20 @@ class DataFrameReporter:
         self.percent_format = percent_format
         self.include_all = include_all
 
-    def show_report(self, df, title = None):
-        if title is not None:
+    def show_report(self, df, title=None):
+        if title:
             print(title)
-        rows, columns = df.shape
-        duplicates = df.duplicated()
-        
-        print(f'''Количество столбцов: {columns}
-Количество строк: {rows}
-Количество дубликатов: {duplicates.sum()}
-Доля дубликатов: {format(duplicates.mean(), self.percent_format)}''')
     
-reporter = DataFrameReporter()
+        print('Количество столбцов:', df.shape[1])
+        print('Количество строк:', df.shape[0])
 
-import pandas as pd
+        duplicates = df.duplicated().sum()
+        print('Количество дубликатов:', duplicates)
 
-data = pd.read_csv('payments.csv')
+        print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
 
-reporter.show_report(data)
+        if self.include_all:
+            print(df.describe(include='all'))
+        else:
+            print(df.describe())
+            
