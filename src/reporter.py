@@ -18,8 +18,11 @@ class DataFrameReporter:
 
         print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
 
-        if self.include_all:
-            print(df.describe(include='all'))
-        else:
-            print(df.describe())
-            
+        print(df.describe(include='all' if self.include_all else None))
+        
+        missing = df.isna()
+        missing_count = missing.sum().sum()
+        missing_share = missing_count / df.size
+        print('Количество пропусков:', missing_count)
+        
+        print('Доля пропусков:', format(missing_share, self.float_format))
